@@ -1,1 +1,1 @@
-# Ustral-
+# Ustral.app
