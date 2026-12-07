@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090d">
+<title>Ustral | JEE Practice</title>
+<style>
+:root{--bg:#09090d;--panel:#14141c;--panel2:#1b1b25;--line:#30303d;--text:#f4f4f7;--muted:#a2a2b2;--accent:#8b5cf6;--accent2:#6d42d8;--good:#35c98a;--bad:#ff647c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1b1530 0,#09090d 42%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;background:var(--accent);color:white;font-weight:700}button:hover{filter:brightness(1.12)}button.secondary{background:#292936;border:1px solid var(--line)}button.danger{background:#9e3045}button:disabled{opacity:.45;cursor:not-allowed}.wrap{max-width:1050px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0 20px}.brand{font-size:25px;font-weight:900;letter-spacing:.5px}.brand span{color:#b49aff}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button{padding:9px 12px;font-size:13px}.card{background:linear-gradient(145deg,#191923,#111118);border:1px solid var(--line);border-radius:18px;padding:20px;margin:12px 0;box-shadow:0 12px 32px #0003}.hero{padding:30px 22px}.hero h1{font-size:clamp(27px,6vw,43px);line-height:1.1;margin:8px 0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:15px}.stat b{font-size:25px;display:block}.field{width:100%;background:#0c0c12;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;margin:6px 0 12px}.field:focus{outline:2px solid #8b5cf688;border-color:var(--accent)}label{font-weight:650}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.hidden{display:none!important}.option{display:block;width:100%;text-align:left;background:#20202b;border:1px solid #3a3a49;margin:9px 0;color:var(--text);font-weight:500}.option.selected{border-color:var(--accent);background:#30234c}.option.correct{border-color:var(--good);background:#123426}.option.wrong{border-color:var(--bad);background:#401d29}.pill{display:inline-block;padding:4px 9px;border-radius:99px;background:#29243a;color:#cbbaff;font-size:12px}.timer{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}.progress{height:8px;background:#292936;border-radius:99px;overflow:hidden;margin:12px 0}.progress div{height:100%;background:var(--accent);width:0}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.table th{color:#c9c1dc}.small{font-size:12px}.notice{border-left:3px solid var(--accent);padding:10px 12px;background:#211b30;border-radius:8px;color:#d9d0ee}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{padding:8px 11px;font-size:13px}.question-card{padding:14px;background:#101018;border:1px solid var(--line);border-radius:12px;margin:10px 0}footer{text-align:center;color:var(--muted);padding:25px 5px;font-size:12px}
+@media(max-width:560px){.wrap{padding:12px}.card{padding:16px}.top{align-items:flex-start}.nav{width:100%}.nav button{flex:1}.table{font-size:13px}.table th,.table td{padding:8px 5px}}
+
+.auth-screen{min-height:100vh;padding:26px 18px 36px;display:flex;align-items:center;justify-content:center;background-color:#080d2c;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px),radial-gradient(ellipse at 50% 0%,#25266a 0%,#101638 48%,#070b20 100%);background-size:69px 69px,69px 69px,auto}
+.auth-inner{width:100%;max-width:620px}.auth-brand{display:flex;align-items:center;justify-content:center;gap:18px;margin:8px 0 42px}.auth-logo{width:82px;height:82px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(135deg,#693df0,#3c7df7);font-size:43px;box-shadow:0 12px 32px #3126c955}.auth-brand-name{font-size:clamp(42px,9vw,66px);font-weight:850;letter-spacing:-2px}.auth-welcome{text-align:center;margin-bottom:58px}.auth-welcome h1{font-size:clamp(34px,7vw,48px);margin:0 0 12px}.auth-welcome p{font-size:clamp(18px,4vw,27px);color:#b6c2ff;margin:0}.auth-tag{display:inline-block;color:#72e2c0;background:#123a47;border:1px solid #236a70;padding:5px 13px;border-radius:99px;font-size:.8em;font-weight:700;margin-left:8px}.auth-card{padding:28px 26px 32px;border:1px solid #ffffff20;border-radius:34px;background:linear-gradient(145deg,#10182fef,#101629f2);box-shadow:0 20px 55px #0006}.auth-tabs{display:flex;padding:7px;background:#03091b;border:1px solid #26304d;border-radius:22px;margin-bottom:48px}.auth-tabs button{flex:1;background:transparent;color:#9ca8c5;font-size:18px;padding:16px 10px}.auth-tabs button.active{background:linear-gradient(120deg,#5141e8,#6545e8);color:white;box-shadow:0 5px 18px #5141e855}.auth-card h2{font-size:clamp(27px,6vw,38px);margin:0 0 8px}.auth-sub{color:#a6b0c8;font-size:17px;margin:0 0 32px}.auth-label{display:block;color:#d4d9e8;font-size:17px;margin:20px 0 8px}.auth-input{width:100%;padding:19px 18px;border-radius:19px;background:#030a1c;color:white;border:1px solid #3a4563;font-size:17px;outline:none}.auth-input:focus{border-color:#7869ff;box-shadow:0 0 0 3px #7564ff25}.auth-password-row{display:flex;gap:10px;align-items:center}.auth-password-row .auth-input{flex:1;min-width:0}.auth-link{background:none;color:#9b91ff;padding:0;font-size:15px}.auth-remember{display:flex;align-items:center;gap:12px;color:#aab5ce;margin:25px 0 28px;font-size:16px}.auth-remember input{width:20px;height:20px;accent-color:#1677ed}.auth-submit{width:100%;padding:20px 14px;border-radius:20px;background:linear-gradient(110deg,#5040e9,#6659f2);font-size:20px;box-shadow:0 12px 28px #5141e844}.auth-message{min-height:22px;color:#ff9ba9;font-size:14px;margin:12px 0 0}
+#appShell{display:none}#appShell.authenticated{display:block}
+@media(max-width:520px){.auth-screen{padding:24px 18px}.auth-brand{margin:12px 0 34px}.auth-logo{width:66px;height:66px;border-radius:23px;font-size:35px}.auth-welcome{margin-bottom:40px}.auth-card{padding:22px 19px 25px;border-radius:29px}.auth-tabs{margin-bottom:35px}.auth-tabs button{font-size:16px;padding:13px 8px}.auth-input{padding:17px 15px}.auth-submit{font-size:18px}}
+
+</style>
+</head>
+<body>
+<section id="authScreen" class="auth-screen">
+ <div class="auth-inner">
+  <div class="auth-brand"><div class="auth-logo">✧</div><div class="auth-brand-name">Ustral</div></div>
+  <div class="auth-welcome"><h1>Welcome,</h1><p>Ready for JEE practice? <span class="auth-tag">Mains &amp; Adv</span></p></div>
+  <div class="auth-card">
+   <div class="auth-tabs"><button id="loginTab" class="active" onclick="setAuthMode('login')">Login</button><button id="signupTab" onclick="setAuthMode('signup')">Sign In</button></div>
+   <h2 id="authTitle">Student Login</h2><p id="authSubtitle" class="auth-sub">Enter your name and password to access mock tests &amp; DPPs.</p>
+   <form onsubmit="handleAuth(event)">
+    <label class="auth-label" for="authName">Name</label><input class="auth-input" id="authName" type="text" maxlength="28" autocomplete="name" placeholder="Enter your full name" required>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:22px"><label class="auth-label" for="authPassword" style="margin:0">Password</label><button type="button" class="auth-link" onclick="forgotPassword()">Forgot password?</button></div>
+    <div class="auth-password-row" style="margin-top:10px"><input class="auth-input" id="authPassword" type="password" minlength="4" autocomplete="current-password" placeholder="Enter your password" required><button type="button" class="secondary" style="padding:13px" onclick="togglePassword()">◉</button></div>
+    <label class="auth-remember"><input id="rememberMe" type="checkbox" checked> Remember me on this device</label>
+    <button class="auth-submit" id="authSubmit" type="submit">Login to Practice →</button><p id="authMessage" class="auth-message" aria-live="polite"></p>
+   </form>
+  </div>
+ </div>
+</section>
+<div id="appShell">
+<div class="wrap">
+<header class="top">
+  <div class="brand">✦ <span>Ustral</span></div>
+  <nav class="nav">
+    <button class="secondary" onclick="showPage('home')">Home</button>
+    <button class="secondary" onclick="showPage('practice')">Practice</button>
+    <button class="secondary" onclick="showPage('leaderboard')">Leaderboard</button>
+    <button class="secondary" id="adminNav" style="display:none" onclick="showPage('admin')">Admin Panel</button><button class="secondary" onclick="logout()">Logout</button>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="page">
+  <div class="card hero">
+    <span class="pill">JEE MAIN • JEE ADVANCED</span>
+    <h1>Practice smarter.<br><span style="color:#b49aff">Score higher.</span></h1>
+    <p class="muted">Your focused space for JEE practice. Solve questions, track your score and challenge yourself.</p>
+    <div class="row">
+      <div><label for="studentName">Your name</label><input id="studentName" class="field" placeholder="Enter your name" maxlength="28"></div>
+      <div style="flex:0 0 auto;align-self:end"><button onclick="saveName()">Save name</button></div>
+    </div>
+    <p id="welcome" class="muted small">Enter your name to begin. Your progress is saved on this device.</p>
+    <button onclick="showPage('practice')">Start practicing →</button>
+  </div>
+  <div class="grid">
+    <div class="stat"><span class="muted">Questions available</span><b id="totalQ">0</b><span class="small muted">Across subjects</span></div>
+    <div class="stat"><span class="muted">Your best score</span><b id="bestScore">0%</b><span class="small muted">On this device</span></div>
+    <div class="stat"><span class="muted">Attempts</span><b id="attempts">0</b><span class="small muted">Completed quizzes</span></div>
+  </div>
+  <div class="card"><h3>How it works</h3><p class="muted">1. Enter your name. 2. Choose a subject and difficulty. 3. Set a timer and answer questions. 4. Check your result and leaderboard.</p></div>
+</section>
+
+<section id="practice" class="page hidden">
+  <div class="card">
+    <div class="row"><div><h2 style="margin:0">Practice test</h2><p class="muted small">Choose your quiz settings before starting.</p></div><span class="pill">USTRAL TEST</span></div>
+    <div class="grid">
+      <div><label>Subject</label><select id="subject" class="field"><option>All</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option></select></div>
+      <div><label>Chapter</label><select id="chapterFilter" class="field"><option value="All">All chapters</option></select></div>
+      <div><label>Difficulty</label><select id="difficulty" class="field"><option>All</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
+      <div><label>Timer (minutes)</label><input id="minutes" class="field" type="number" min="1" max="180" value="15"></div>
+    </div>
+    <button onclick="startQuiz()">Start test</button>
+  </div>
+  <div id="quizArea" class="card hidden">
+    <div class="row"><div><span id="qCounter" class="pill">Question 1</span></div><div style="text-align:right"><span id="clock" class="timer">15:00</span></div></div>
+    <div class="progress"><div id="bar"></div></div>
+    <p class="muted small" id="qMeta"></p>
+    <h3 id="qText"></h3>
+    <div id="options"></div>
+    <div class="row"><button class="secondary" onclick="prevQ()" id="prevBtn">Previous</button><button onclick="nextQ()" id="nextBtn">Next</button><button class="danger hidden" onclick="finishQuiz(true)" id="finishBtn">Submit test</button></div>
+  </div>
+  <div id="resultArea" class="card hidden"></div>
+</section>
+
+<section id="leaderboard" class="page hidden">
+  <div class="card"><h2>🏆 Leaderboard</h2><p class="muted small">Scores recorded in this browser only. A shared leaderboard needs an online database.</p>
+    <div style="overflow-x:auto"><table class="table"><thead><tr><th>Rank</th><th>Student</th><th>Score</th><th>Correct</th></tr></thead><tbody id="leaderRows"></tbody></table></div>
+    <button class="secondary" onclick="renderLeaderboard()">Refresh</button>
+  </div>
+</section>
+
+<section id="admin" class="page hidden">
+  <div id="adminArea">
+    <div class="card" id="aiPaperMaker">
+      <h2>AI Question Paper Maker</h2>
+      <p class="muted small">Admin-only paper builder. Choose all paper settings, generate a structured question set with ChatGPT, then import the JSON to add it to the question bank.</p>
+      <div class="grid">
+        <div><label>Subject</label><select id="aiSubject" class="field"><option>Physics</option><option>Chemistry</option><option>Mathematics</option></select></div>
+        <div><label>Chapter name</label><input id="aiChapter" class="field" placeholder="e.g. Permutations and combinations" required></div>
+        <div><label>Question type</label><select id="aiType" class="field"><option value="single">Single correct option</option><option value="multiple">Multiple correct options</option></select></div>
+        <div><label>Difficulty level</label><select id="aiDifficulty" class="field"><option>Easy</option><option>Medium</option><option>Hard</option><option>Mixed (Easy, Medium, Hard)</option></select></div>
+        <div><label>Number of questions</label><select id="aiCount" class="field"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>25</option><option>35</option><option>45</option></select></div>
+      </div>
+      <div class="actions"><button onclick="openAIPaperMaker()">Generate paper with AI ↗</button><button class="secondary" onclick="copyAIPaperPrompt()">Copy AI prompt</button><button class="secondary" onclick="document.getElementById('paperImportFile').click()">Import generated paper JSON</button><input id="paperImportFile" type="file" accept=".json,application/json" class="hidden" onchange="importPaperFile(event)"></div>
+      <p id="aiMakerStatus" class="small muted">Workflow: generate in ChatGPT → save/copy its JSON → import it here. Imported questions are added to your question bank.</p>
+    </div>
+    <div class="card"><h2>Question manager</h2><p class="muted small">Add questions to the local question bank. Changes stay in this browser.</p>
+      <input id="editId" type="hidden">
+      <label>Question</label><textarea id="newQuestion" class="field" rows="3" placeholder="Write the question"></textarea>
+      <div class="grid">
+        <div><label>Subject</label><select id="newSubject" class="field"><option>Physics</option><option>Chemistry</option><option>Mathematics</option></select></div>
+        <div><label>Chapter</label><input id="newChapter" class="field" placeholder="Chapter name"></div>
+        <div><label>Difficulty</label><select id="newDifficulty" class="field"><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
+        <div><label>Question type</label><select id="newType" class="field"><option value="single">Single correct</option><option value="multiple">Multiple correct</option></select></div>
+      </div>
+      <div class="grid">
+        <div><label>Option A</label><input id="op0" class="field"></div><div><label>Option B</label><input id="op1" class="field"></div>
+        <div><label>Option C</label><input id="op2" class="field"></div><div><label>Option D</label><input id="op3" class="field"></div>
+      </div>
+      <label>Correct option(s)</label><div id="correctSingle"><select id="correct" class="field"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div><div id="correctMultiple" class="grid hidden"><label><input type="checkbox" class="correctMulti" value="0"> A</label><label><input type="checkbox" class="correctMulti" value="1"> B</label><label><input type="checkbox" class="correctMulti" value="2"> C</label><label><input type="checkbox" class="correctMulti" value="3"> D</label></div>
+      <label>Explanation (optional)</label><textarea id="explanation" class="field" rows="2"></textarea>
+      <div class="actions"><button onclick="saveQuestion()">Save question</button><button class="secondary" onclick="clearEditor()">Clear</button><button class="secondary" onclick="exportData()">Export data JSON</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import JSON</button><input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importData(event)"></div>
+    </div>
+    <div class="card"><h3>Question bank</h3><div id="questionList"></div></div>
+    <div class="card"><h3>Local data tools</h3><p class="muted small">Export a backup before clearing browser data. Reset removes locally saved quiz scores and custom questions, restoring sample questions.</p><button class="danger" onclick="resetData()">Reset local data</button></div>
+  </div>
+</section>
+</main>
+<footer>Ustral JEE Practice • Made for focused learning<br>Demo version — data is stored locally in this browser.</footer>
+</div>
+</div>
+<script>
+const ADMIN_PIN = ""; // Admin access is checked by the student login account.
+const KEY_Q="ustral_questions_v1", KEY_S="ustral_scores_v1", KEY_N="ustral_name_v1";
+const starter=[
+{id:1,subject:"Physics",difficulty:"Easy",q:"What is the SI unit of force?",opts:["Joule","Newton","Watt","Pascal"],ans:1,exp:"Force is measured in newtons (N)."},
+{id:2,subject:"Physics",difficulty:"Medium",q:"A body starts from rest and accelerates at 2 m/s² for 5 s. Its final speed is:",opts:["5 m/s","10 m/s","12 m/s","20 m/s"],ans:1,exp:"Using v = u + at = 0 + 2 × 5 = 10 m/s."},
+{id:3,subject:"Chemistry",difficulty:"Easy",q:"The atomic number of carbon is:",opts:["4","6","8","12"],ans:1,exp:"Carbon has 6 protons, so its atomic number is 6."},
+{id:4,subject:"Chemistry",difficulty:"Medium",q:"Which quantum number determines the shape of an orbital?",opts:["Principal (n)","Azimuthal (l)","Magnetic (m)","Spin (s)"],ans:1,exp:"The azimuthal quantum number l determines orbital shape."},
+{id:5,subject:"Mathematics",difficulty:"Easy",q:"The derivative of x² with respect to x is:",opts:["x","2x","x³","2"],ans:1,exp:"By the power rule, d(x²)/dx = 2x."},
+{id:6,subject:"Mathematics",difficulty:"Medium",q:"How many distinct arrangements can be made using all letters of CAT?",opts:["3","6","9","12"],ans:1,exp:"There are 3! = 6 arrangements."},
+{id:7,subject:"Physics",difficulty:"Hard",q:"A particle moves in a circle of radius r with constant speed v. Its centripetal acceleration is:",opts:["v/r","v²/r","vr","r/v²"],ans:1,exp:"Centripetal acceleration is a = v²/r."},
+{id:8,subject:"Chemistry",difficulty:"Hard",q:"For an ideal gas, the compressibility factor Z is:",opts:["0","1","Always greater than 1","Always less than 1"],ans:1,exp:"For an ideal gas, PV = nRT, hence Z = PV/nRT = 1."}
+];
+let questions=load(KEY_Q,starter), scores=load(KEY_S,[]), student=localStorage.getItem(KEY_N)||"", quiz=[],answers={},index=0,seconds=0,tick=null,locked=false;
+const importedBatch = [{"id":101,"subject":"Physics","difficulty":"Medium","q":"A body P of mass 3 kg at rest is dropped from a height of 250 m from the ground. At the same moment another body Q of mass 2 kg is thrown vertically upwards from the ground with a velocity of 50 m s⁻¹. Both bodies travel along the same straight line in opposite directions. The velocity of body Q when the centre of mass of the system of bodies P and Q reaches the maximum height is (g = 10 m s⁻²).","opts":["20 m s⁻¹","30 m s⁻¹","40 m s⁻¹","50 m s⁻¹"],"ans":1,"exp":"Initial velocity of the centre of mass = (3×0 + 2×50)/(3+2) = 20 m/s upward. It reaches its maximum height after 20/10 = 2 s. Body Q's velocity then is 50 − 10×2 = 30 m/s upward. The choices are reconstructed because they are not visible in the screenshot."},{"id":102,"subject":"Physics","difficulty":"Hard","q":"A large block of wood of mass M = 5.99 kg is hanging from two long massless cords. A bullet of mass m = 10 g is fired into the block and gets embedded in it. The (block + bullet) then swing upwards, their centre of mass rising a vertical distance h = 9.8 cm before the pendulum comes momentarily to rest at the end of its arc. Find the speed of the bullet just before the collision. (g = 9.8 m s⁻²).","opts":["420 m/s","700 m/s","840 m/s","980 m/s"],"ans":2,"exp":"After collision, the combined mass is 6.00 kg. From energy, its speed just after collision is √(2gh) = √(2×9.8×0.098) = 1.4 m/s. Conservation of momentum gives bullet speed = (6.00/0.010)×1.4 = 840 m/s. The choices are reconstructed because they are not visible in the screenshot."},{"id":103,"subject":"Physics","difficulty":"Hard","q":"An infinite number of bricks are placed one over the other as shown. Each succeeding brick has half the length and breadth of its preceding brick, and the mass of each succeeding brick is one-fourth of the preceding one. Taking O as the origin at the common right edge, find the x-coordinate of the centre of mass of the system. The first brick has length a and mass M.","opts":["−a/7","−2a/7","−3a/7","−4a/7"],"ans":2,"exp":"The centres are at −a/2, −a/4, −a/8, … and the masses are M, M/4, M/16, …. Thus xCOM = [Σ mₙxₙ]/[Σmₙ] = [−(Ma/2)Σ(1/8)ⁿ⁻¹]/[MΣ(1/4)ⁿ⁻¹] = −3a/7. Choices are reconstructed because they are hidden in the screenshot."},{"id":104,"subject":"Physics","difficulty":"Medium","q":"The linear mass density of a non-uniform rod of length 1 m is given by λ(x) = a(1 + bx²), where a and b are constants and 0 ≤ x ≤ 1. The centre of mass of the rod will be at:","opts":["3(2 + b) / [4(3 + b)]","4(2 + b) / [3(3 + b)]","3(3 + b) / [4(2 + b)]","4(3 + b) / [3(2 + b)]"],"ans":0,"exp":"xCOM = ∫xλ(x)dx / ∫λ(x)dx from 0 to 1 = [a(1/2 + b/4)]/[a(1 + b/3)] = 3(2+b)/[4(3+b)]."},{"id":105,"subject":"Physics","difficulty":"Hard","q":"A projectile is fired at a speed of 100 m/s at an angle of 37° above the horizontal. At the highest point, the projectile breaks into two parts of mass ratio 1:3, the smaller coming to rest. Find the distance between the launching point and the point where the heavier piece lands. Use sin 37° = 3/5, cos 37° = 4/5 and g = 10 m/s².","opts":["480 m","960 m","1120 m","640 m"],"ans":2,"exp":"At the highest point, horizontal speed is 80 m/s and vertical speed is zero. The smaller piece (M/4) comes to rest, so conservation of momentum gives the heavier piece speed = (M×80)/(3M/4) = 320/3 m/s horizontally. The projectile reaches the top after 6 s and falls from height 180 m in another 6 s. Distance = 80×6 + (320/3)×6 = 1120 m."},{"id":106,"subject":"Physics","difficulty":"Medium","q":"A body of mass m moving with velocity u collides head-on with another body of mass 2m at rest. If the coefficient of restitution between the two bodies is e, the ratio of the velocities of the two bodies after collision (first body : second body) is:","opts":["(1 + e)/(1 − 2e)","(1 + 2e)/(1 − e)","(1 − e)/(1 + 2e)","(1 − 2e)/(1 + e)"],"ans":3,"exp":"Conservation of momentum: u = v₁ + 2v₂. Restitution: v₂ − v₁ = eu. Solving gives v₁ = u(1−2e)/3 and v₂ = u(1+e)/3. Therefore v₁/v₂ = (1−2e)/(1+e)."},{"id":107,"subject":"Physics","difficulty":"Medium","q":"A balloon has mass of 10 g in air. The air escapes from the balloon at a uniform rate with velocity 4.5 cm/s. If the balloon shrinks in 5 s completely, then the average force acting on that balloon will be (in dyne):","opts":["3","9","12","18"],"ans":1,"exp":"Mass flow rate = 10/5 = 2 g/s. Thrust = mass flow rate × relative speed = 2×4.5 = 9 dynes."},{"id":108,"subject":"Physics","difficulty":"Medium","q":"If two masses m₁ and m₂ collide, the ratio of the magnitudes of changes in their respective velocities is proportional to:","opts":["m₁/m₂","√(m₁/m₂)","m₂/m₁","√(m₂/m₁)"],"ans":2,"exp":"During collision, the magnitudes of the impulses are equal: m₁|Δv₁| = m₂|Δv₂|. Hence |Δv₁|/|Δv₂| = m₂/m₁."},{"id":109,"subject":"Physics","difficulty":"Medium","q":"Water flowing through a pipe of area of cross-section 2 × 10⁻³ m² hits a vertical wall horizontally with a velocity of 12 m s⁻¹. If the water does not rebound after hitting the wall, then the force acting on the wall due to water is:","opts":["24 N","144 N","288 N","72 N"],"ans":2,"exp":"The water's horizontal velocity changes from 12 m/s to 0. Force = rate of change of momentum = ρAv² = 1000×(2×10⁻³)×12² = 288 N."},{"id":110,"subject":"Physics","difficulty":"Medium","q":"The centre of mass of a system of three particles of masses 1 g, 2 g and 4 g is taken as the origin of a coordinate system. The position vector of a fourth particle of mass 7 g such that the centre of mass of the four-particle system lies at the point (2, 3, 4) is α(2î + 3ĵ + 4k̂), where α is a constant. The value of α is:","opts":["2","1/2","3/2","1"],"ans":0,"exp":"The first three particles have total mass 7 g and their centre of mass is at the origin. For the four-particle system, R = [7×0 + 7×α(2,3,4)]/14 = (α/2)(2,3,4). Equating this to (2,3,4) gives α = 2."}];
+const existingIds = new Set(questions.map(q=>q.id));
+importedBatch.forEach(q=>{if(!existingIds.has(q.id)) questions.push(q);});
+localStorage.setItem(KEY_Q, JSON.stringify(questions));
+function load(k,fallback){try{const v=JSON.parse(localStorage.getItem(k));return v??JSON.parse(JSON.stringify(fallback))}catch{return JSON.parse(JSON.stringify(fallback))}}
+function persist(){localStorage.setItem(KEY_Q,JSON.stringify(questions));localStorage.setItem(KEY_S,JSON.stringify(scores))}
+function showPage(id){if(id==="admin"&&!isAdmin){alert("Admin access is restricted.");return}document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");if(id==="leaderboard")renderLeaderboard();if(id==="admin"&&isAdmin)renderQuestionList();window.scrollTo(0,0)}
+function saveName(){const n=document.getElementById("studentName").value.trim();if(!n){alert("Please enter your name.");return}student=n;localStorage.setItem(KEY_N,n);updateHome();alert("Name saved on this device!")}
+function updateHome(){document.getElementById("studentName").value=student;document.getElementById("welcome").textContent=student?`Welcome, ${student}! Ready for your next practice test?`:"Enter your name to begin. Your progress is saved on this device.";document.getElementById("totalQ").textContent=questions.length;const mine=scores.filter(s=>s.name===student);document.getElementById("attempts").textContent=mine.length;document.getElementById("bestScore").textContent=(mine.length?Math.max(...mine.map(s=>s.percent)):0)+"%"}
+function populateChapterFilter(){const select=document.getElementById("chapterFilter");if(!select)return;const current=select.value||"All",chapters=[...new Set(questions.map(q=>(q.chapter||"").trim()).filter(Boolean))].sort();select.innerHTML='<option value="All">All chapters</option>'+chapters.map(c=>'<option value="'+escapeHtml(c)+'">'+escapeHtml(c)+'</option>').join("");select.value=chapters.includes(current)?current:"All"}
+function startQuiz(){if(!student){alert("Please save your name on the Home page first.");showPage("home");return}const sub=document.getElementById("subject").value,dif=document.getElementById("difficulty").value,chapter=document.getElementById("chapterFilter").value;quiz=questions.filter(q=>(sub==="All"||q.subject===sub)&&(dif==="All"||q.difficulty===dif)&&(chapter==="All"||(q.chapter||"")===chapter));if(!quiz.length){alert("No questions match these settings. Choose another filter or add questions in Admin.");return}answers={};index=0;locked=false;seconds=Math.max(1,Math.min(180,Number(document.getElementById("minutes").value)||15))*60;document.getElementById("resultArea").classList.add("hidden");document.getElementById("quizArea").classList.remove("hidden");clearInterval(tick);tick=setInterval(()=>{seconds--;updateClock();if(seconds<=0)finishQuiz(false)},1000);renderQuestion();showPage("practice");document.getElementById("quizArea").classList.remove("hidden")}
+function updateClock(){document.getElementById("clock").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
+function renderQuestion(){const q=quiz[index],multi=q.type==="multiple"||Array.isArray(q.ans);document.getElementById("qCounter").textContent=`Question ${index+1} / ${quiz.length}`;document.getElementById("qMeta").textContent=`${q.subject}${q.chapter?" • "+q.chapter:""} • ${q.difficulty} • ${multi?"Multiple correct":"Single correct"}`;document.getElementById("qText").textContent=q.q;document.getElementById("bar").style.width=((index+1)/quiz.length*100)+"%";const box=document.getElementById("options");box.innerHTML="";const selected=Array.isArray(answers[index])?answers[index]:answers[index]===undefined?[]:[answers[index]];q.opts.forEach((o,i)=>{const b=document.createElement("button");b.className="option"+(selected.includes(i)?" selected":"");b.textContent=String.fromCharCode(65+i)+". "+o;b.onclick=()=>{if(!locked){if(multi){const next=selected.includes(i)?selected.filter(x=>x!==i):[...selected,i];answers[index]=next}else answers[index]=i;renderQuestion()}};box.appendChild(b)});if(multi){const note=document.createElement("p");note.className="muted small";note.textContent="Multiple-correct question: select all correct options.";box.prepend(note)}document.getElementById("prevBtn").disabled=index===0;document.getElementById("nextBtn").classList.toggle("hidden",index===quiz.length-1);document.getElementById("finishBtn").classList.toggle("hidden",index!==quiz.length-1);updateClock()}
+function prevQ(){if(index>0){index--;renderQuestion()}}function nextQ(){if(index<quiz.length-1){index++;renderQuestion()}}
+function finishQuiz(byUser){if(locked)return;locked=true;clearInterval(tick);let correct=0;quiz.forEach((q,i)=>{const expected=Array.isArray(q.ans)?[...q.ans].sort():[q.ans],given=Array.isArray(answers[i])?[...answers[i]].sort():answers[i]===undefined?[]:[answers[i]];if(expected.length===given.length&&expected.every((v,j)=>v===given[j]))correct++});const percent=Math.round(correct/quiz.length*100),attempt={name:student,correct,total:quiz.length,percent,date:new Date().toISOString()};scores.push(attempt);persist();const result=document.getElementById("resultArea");result.classList.remove("hidden");result.innerHTML=`<h2>Test completed 🎉</h2><div class="grid"><div class="stat"><span class="muted">Your score</span><b>${percent}%</b></div><div class="stat"><span class="muted">Correct answers</span><b>${correct}/${quiz.length}</b></div><div class="stat"><span class="muted">Unanswered</span><b>${quiz.filter((q,i)=>answers[i]===undefined).length}</b></div></div><h3>Answer review</h3><div id="review"></div><button onclick="startQuiz()">Try again</button> <button class="secondary" onclick="showPage('leaderboard')">View leaderboard</button>`;const review=result.querySelector("#review");quiz.forEach((q,i)=>{const d=document.createElement("div");d.className="question-card";d.innerHTML=`<b>${i+1}. ${escapeHtml(q.q)}</b><p class="small muted">Your answer: ${answers[i]===undefined?'Not answered':escapeHtml((Array.isArray(answers[i])?answers[i]:[answers[i]]).map(a=>String.fromCharCode(65+a)+". "+q.opts[a]).join(", "))}</p><p class="small" style="color:var(--good)">Correct: ${escapeHtml((Array.isArray(q.ans)?q.ans:[q.ans]).map(a=>String.fromCharCode(65+a)+". "+q.opts[a]).join(", "))}</p><p class="small muted">${escapeHtml(q.exp||"")}</p>`;review.appendChild(d)});updateHome();result.scrollIntoView({behavior:"smooth"})}
+function renderLeaderboard(){const body=document.getElementById("leaderRows");body.innerHTML="";const sorted=[...scores].sort((a,b)=>b.percent-a.percent||b.correct-a.correct).slice(0,50);if(!sorted.length){body.innerHTML='<tr><td colspan="4" class="muted">No scores yet. Complete a practice test to appear here.</td></tr>';return}sorted.forEach((s,i)=>{const tr=document.createElement("tr");tr.innerHTML=`<td>${i+1}</td><td>${escapeHtml(s.name)}</td><td><b>${s.percent}%</b></td><td>${s.correct}/${s.total}</td>`;body.appendChild(tr)})}
+function adminUnlock(){return false;}
+function buildAIPaperPrompt(){
+ if(!isAdmin){alert("Only the administrator can use the AI Question Paper Maker.");return ""}
+ const subject=document.getElementById("aiSubject").value;
+ const chapter=document.getElementById("aiChapter").value.trim();
+ const difficulty=document.getElementById("aiDifficulty").value;
+ const questionType=document.getElementById("aiType").value;
+ const count=Number(document.getElementById("aiCount").value);
+ if(!chapter){alert("Please enter a chapter name.");document.getElementById("aiChapter").focus();return ""}
+ const answerRule=questionType==="single" ? 'Each question must have exactly ONE correct option. Use ans as a single integer from 0 to 3.' : 'Each question must have TWO OR MORE correct options (where mathematically appropriate). Use ans as an array of integers, for example [0,2].';
+ return `Create ${count} original JEE ${subject} multiple-choice questions from the chapter "${chapter}". Difficulty: ${difficulty}. Target JEE Main and Advanced level as appropriate. Question type: ${questionType==="single"?"SINGLE-CORRECT":"MULTIPLE-CORRECT"}. Use exactly four options A-D for every question. ${answerRule} Include accurate step-by-step solutions, avoid ambiguous or duplicate questions, and ensure every answer matches its explanation. Return ONLY valid JSON with no markdown fences, in this exact structure: {"questions":[{"subject":"${subject}","chapter":"${chapter}","difficulty":"Easy","type":"${questionType}","q":"question text","opts":["option A","option B","option C","option D"],"ans":${questionType==="single"?1:"[0,2]"},"exp":"step-by-step explanation"}]}. For single-correct questions ans is one integer; for multiple-correct questions ans is an array of all correct option indexes. Index mapping: A=0, B=1, C=2, D=3. Use only difficulty values Easy, Medium, or Hard. Ensure valid JSON.`;
+}
+function openAIPaperMaker(){
+ const prompt=buildAIPaperPrompt();if(!prompt)return;
+ const url="https://chatgpt.com/?q="+encodeURIComponent(prompt);
+ window.open(url,"_blank","noopener");
+ document.getElementById("aiMakerStatus").textContent="ChatGPT opened with your paper request. Copy its JSON response, then use Import JSON in the Question manager (wrap the array as { questions: [...] } if needed).";
+}
+async function copyAIPaperPrompt(){
+ const prompt=buildAIPaperPrompt();if(!prompt)return;
+ try{await navigator.clipboard.writeText(prompt);document.getElementById("aiMakerStatus").textContent="AI prompt copied. Paste it into ChatGPT to generate your paper."}
+ catch{window.prompt("Copy this AI prompt:",prompt)}
+}
+function updateCorrectEditor(){const multi=document.getElementById("newType").value==="multiple";document.getElementById("correctSingle").classList.toggle("hidden",multi);document.getElementById("correctMultiple").classList.toggle("hidden",!multi)}
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="newType")updateCorrectEditor()});
+function saveQuestion(){const q=document.getElementById("newQuestion").value.trim(),opts=[0,1,2,3].map(i=>document.getElementById("op"+i).value.trim()),type=document.getElementById("newType").value;if(!q||opts.some(x=>!x)){alert("Fill in the question and all four options.");return}let ans=type==="multiple"?[...document.querySelectorAll(".correctMulti:checked")].map(x=>Number(x.value)):Number(document.getElementById("correct").value);if(type==="multiple"&&ans.length<2){alert("Select at least two correct options for a multiple-correct question.");return}const id=Number(document.getElementById("editId").value)||Date.now();const item={id,subject:document.getElementById("newSubject").value,chapter:document.getElementById("newChapter").value.trim(),difficulty:document.getElementById("newDifficulty").value,type,q,opts,ans,exp:document.getElementById("explanation").value.trim()};const at=questions.findIndex(x=>x.id===id);if(at>=0)questions[at]=item;else questions.push(item);persist();clearEditor();renderQuestionList();populateChapterFilter();updateHome();alert("Question saved.")}
+function clearEditor(){["editId","newQuestion","newChapter","op0","op1","op2","op3","explanation"].forEach(id=>document.getElementById(id).value="");document.getElementById("newSubject").value="Physics";document.getElementById("newDifficulty").value="Easy";document.getElementById("newType").value="single";document.getElementById("correct").value="0";document.querySelectorAll(".correctMulti").forEach(x=>x.checked=false);updateCorrectEditor()}
+function editQuestion(id){const q=questions.find(x=>x.id===id);if(!q)return;document.getElementById("editId").value=q.id;document.getElementById("newQuestion").value=q.q;document.getElementById("newSubject").value=q.subject;document.getElementById("newChapter").value=q.chapter||"";document.getElementById("newDifficulty").value=q.difficulty;document.getElementById("newType").value=q.type|| (Array.isArray(q.ans)?"multiple":"single");q.opts.forEach((v,i)=>document.getElementById("op"+i).value=v);document.getElementById("correct").value=Array.isArray(q.ans)?q.ans[0]:q.ans;document.querySelectorAll(".correctMulti").forEach(x=>x.checked=Array.isArray(q.ans)&&q.ans.includes(Number(x.value)));document.getElementById("explanation").value=q.exp||"";updateCorrectEditor();window.scrollTo(0,0)}
+function deleteQuestion(id){if(confirm("Delete this question?")){questions=questions.filter(q=>q.id!==id);persist();renderQuestionList();updateHome()}}
+function renderQuestionList(){const box=document.getElementById("questionList");box.innerHTML="";questions.forEach(q=>{const d=document.createElement("div");d.className="question-card";const p=document.createElement("p");p.textContent=`${q.subject}${q.chapter?" • "+q.chapter:""} • ${q.difficulty} • ${(q.type==="multiple"||Array.isArray(q.ans))?"Multiple correct":"Single correct"} — ${q.q}`;const a=document.createElement("div");a.className="actions";const e=document.createElement("button");e.textContent="Edit";e.onclick=()=>editQuestion(q.id);const del=document.createElement("button");del.textContent="Delete";del.className="danger";del.onclick=()=>deleteQuestion(q.id);a.append(e,del);d.append(p,a);box.append(d)})}
+function exportData(){const blob=new Blob([JSON.stringify({questions,scores},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ustral-backup.json";a.click();URL.revokeObjectURL(url)}
+function normalizeImportedQuestion(q){if(!q||typeof q.q!=="string"||!Array.isArray(q.opts)||q.opts.length!==4)throw Error("Each question needs text and exactly four options.");const multi=Array.isArray(q.ans)||q.type==="multiple";let ans=multi?(Array.isArray(q.ans)?q.ans:[q.ans]):[q.ans];ans=ans.map(Number);if(!ans.length||ans.some(x=>!Number.isInteger(x)||x<0||x>3)||(multi&&ans.length<2))throw Error("Invalid correct answer index.");return {...q,id:Number(q.id)||Date.now()+Math.floor(Math.random()*100000),subject:q.subject||"Mathematics",chapter:q.chapter||"",difficulty:["Easy","Medium","Hard"].includes(q.difficulty)?q.difficulty:"Medium",type:multi?"multiple":"single",ans:multi?[...new Set(ans)]:ans[0]}}
+function importPaperFile(e){const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const data=JSON.parse(r.result),list=Array.isArray(data)?data:data.questions;if(!Array.isArray(list)||!list.length)throw Error("No questions array found.");const imported=list.map(normalizeImportedQuestion);questions.push(...imported);persist();renderQuestionList();populateChapterFilter();updateHome();document.getElementById("aiMakerStatus").textContent=`Successfully imported ${imported.length} questions. They are now in the question bank.`;alert(`Imported ${imported.length} questions successfully.`)}catch(err){alert("Could not import this paper: "+(err.message||"Invalid JSON"))}};r.readAsText(file);e.target.value=""}
+function importData(e){const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const data=JSON.parse(r.result);if(!Array.isArray(data.questions))throw Error();questions=data.questions.map(normalizeImportedQuestion);if(Array.isArray(data.scores))scores=data.scores;persist();renderQuestionList();populateChapterFilter();updateHome();alert("Backup imported.")}catch(err){alert("Invalid Ustral JSON backup: "+(err.message||""))}};r.readAsText(file);e.target.value=""}
+function resetData(){if(confirm("This will erase local scores and custom questions. Continue?")){questions=JSON.parse(JSON.stringify(starter));scores=[];persist();renderQuestionList();populateChapterFilter();updateHome();alert("Local data reset.")}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+const ACCOUNT_KEY="ustral_accounts_v1", AUTH_KEY="ustral_auth_user_v1";
+const ADMIN_NAME="Ayush Yadav", ADMIN_PASSWORD="ayush@00987";
+let authMode="login", isAdmin=false, activeUserKey="";
+function getAccounts(){try{return JSON.parse(localStorage.getItem(ACCOUNT_KEY)||"{}")}catch{return {}}}
+function setAuthMode(mode){authMode=mode;document.getElementById("loginTab").classList.toggle("active",mode==="login");document.getElementById("signupTab").classList.toggle("active",mode==="signup");document.getElementById("authTitle").textContent=mode==="login"?"Student Login":"Create Student Account";document.getElementById("authSubtitle").textContent=mode==="login"?"Enter your name and password to access mock tests & DPPs.":"Create an account on this device to save your practice progress.";document.getElementById("authSubmit").textContent=mode==="login"?"Login to Practice →":"Create Account →";document.getElementById("authPassword").autocomplete=mode==="login"?"current-password":"new-password";document.getElementById("authMessage").textContent=""}
+function handleAuth(event){
+ event.preventDefault();
+ const name=document.getElementById("authName").value.trim(), password=document.getElementById("authPassword").value;
+ const key=name.toLowerCase(), adminKey=ADMIN_NAME.toLowerCase();
+ if(!name||password.length<4){document.getElementById("authMessage").textContent="Enter your name and a password of at least 4 characters.";return}
+ if(authMode==="signup"){
+   if(key===adminKey){document.getElementById("authMessage").textContent="This account name is reserved. Please log in.";return}
+   const accounts=getAccounts();
+   if(accounts[key]){document.getElementById("authMessage").textContent="An account with this name already exists. Please log in.";return}
+   accounts[key]={name,password};localStorage.setItem(ACCOUNT_KEY,JSON.stringify(accounts));
+ } else if(key===adminKey){
+   if(password!==ADMIN_PASSWORD){document.getElementById("authMessage").textContent="Name or password is incorrect.";return}
+ } else {
+   const accounts=getAccounts();
+   if(!accounts[key]||accounts[key].password!==password){document.getElementById("authMessage").textContent="Name or password is incorrect. If this is your first visit, choose Sign In.";return}
+ }
+ isAdmin=(key===adminKey);activeUserKey=key;student=isAdmin?ADMIN_NAME:(getAccounts()[key].name);
+ localStorage.setItem(KEY_N,student);
+ if(document.getElementById("rememberMe").checked){localStorage.setItem(AUTH_KEY,key);sessionStorage.removeItem(AUTH_KEY)}
+ else{sessionStorage.setItem(AUTH_KEY,key);localStorage.removeItem(AUTH_KEY)}
+ enterApp();
+}
+function enterApp(){
+ document.getElementById("authScreen").style.display="none";
+ document.getElementById("appShell").classList.add("authenticated");
+ document.getElementById("adminNav").style.display=isAdmin?"inline-flex":"none";
+ document.getElementById("admin").style.display=isAdmin?"block":"none";
+ if(isAdmin){document.getElementById("adminArea").classList.remove("hidden");renderQuestionList()}
+ updateHome();
+}
+function logout(){
+ localStorage.removeItem(AUTH_KEY);sessionStorage.removeItem(AUTH_KEY);
+ isAdmin=false;activeUserKey="";
+ document.getElementById("adminNav").style.display="none";
+ document.getElementById("appShell").classList.remove("authenticated");
+ document.getElementById("authScreen").style.display="flex";
+ document.getElementById("authPassword").value="";
+ document.getElementById("authMessage").textContent="You have logged out.";
+}
+function togglePassword(){const el=document.getElementById("authPassword");el.type=el.type==="password"?"text":"password"}
+function forgotPassword(){document.getElementById("authMessage").textContent="This offline demo has no email recovery. Ask the site owner to reset your local account data."}
+function restoreAuth(){
+ const key=localStorage.getItem(AUTH_KEY)||sessionStorage.getItem(AUTH_KEY), accounts=getAccounts();
+ if(key&&key===ADMIN_NAME.toLowerCase()){isAdmin=true;activeUserKey=key;student=ADMIN_NAME;enterApp()}
+ else if(key&&accounts[key]){isAdmin=false;activeUserKey=key;student=accounts[key].name;enterApp()}
+ else{document.getElementById("authScreen").style.display="flex";document.getElementById("appShell").classList.remove("authenticated")}
+}
+restoreAuth();
+</script>
+</body>
+</html>
